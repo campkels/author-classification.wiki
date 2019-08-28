@@ -20,10 +20,19 @@ Light analysis was performed to explore provided data and identify patterns. Dis
 ##### Addressing Unbalanced Classes
 Exploratory analysis revealed that we had more Tweets for Calvin and Kim than we did for Obama. To address this before training the model, I decided to undersample Calvin and Kim to match Obama's sample. I did some cross-validation on the sampling to ensure stabilization of the model. Additional testing on sample sizes and/or creating synthetic Obama tweets could be used to ensure classification is robust.     
 
-##### Addressing Unbalanced Classes
+##### Text Processing and Feature Engineering
+Basic text processing was performed to prepare the Tweets for modeling. This involved removing URLs, punctuation, capitalization, and stopwords. Tweets were tokenized by space, which was not great for emojis and numbers. Future development should address this, if emojis continue to be treated as words instead of custom features. Hashtags and @mentions were kept in the Tweets and treated like regular words. Tweets were not stemmed or lemmatized, but further testing should see if doing so improves accuracy. Re-Tweets were kept, but should be revisited if project goals are to develop fingerprint of author style. 
 
-- kept RT's
-- Better tokenization/feature engr for emojis
+Features in the implemented model were simply word frequencies for each term in training corpus. While this was fairly successful due to differences in words used by the authors, additional text features could be tested to better predict authorship. These could include:
+* URL features - Indicator, unshorten?
+* Punctuation features - Number of [.,!?$], with and without repeats, Number of capitalized letters
+* Number features - Indicator, Time vs Price?
+* Length features - Number of words, characters
+In addition, @mentions could be leveraged to use the social network of each author to better predict Tweets that mention another user. A simple approach would be to extract a list of all tagged accounts for each user in the training data and create an indicator for each author's "network" for modeling. A more advanced approach might collect additional data to create 1- or 2-hop networks for each user. 
+
+ 
+
+
  
 
 
