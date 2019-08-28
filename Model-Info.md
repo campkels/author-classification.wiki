@@ -32,7 +32,7 @@ Features in the implemented model were simply word frequencies for each term in 
 
 In addition, @mentions could be leveraged to use the social network of each author to better predict Tweets that mention another user. A simple approach would be to extract a list of all tagged accounts for each user in the training data and create an indicator for each author's "network" for modeling. A more advanced approach might collect additional data to create 1- or 2-hop networks for each user. 
 
-Other text encodings could also be considered in future development. TF-IDF might better identify words unique to each user or Word2vec could better take into account word meanings (despite their awful gendered King/Queen example...)
+Other text encodings could also be considered in future development. N-grams could be used for phrases, TF-IDF might better identify words unique to each user, or Word2Vec could better take into account word meanings (despite their awful gendered King/Queen example...)
 
 ##### Modeling
 A 80/20 split for training and validation data was used to estimate a model on the sampled corpus of Tweets. Validation accuracy averaged around 85% across multiple samples. The confusion matrix showed that the model predicts Obama the best. Important features and misclassified tweets were also explored (lots of Kim quotes and short tweets).
