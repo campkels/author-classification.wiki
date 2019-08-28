@@ -28,14 +28,15 @@ Features in the implemented model were simply word frequencies for each term in 
 * Punctuation features - Number of [.,!?$], with and without repeats, Number of capitalized letters
 * Number features - Indicator, Time vs Price?
 * Length features - Number of words, characters
+* Emoji features - Indicator, family?, or continue to treat as words
 
 In addition, @mentions could be leveraged to use the social network of each author to better predict Tweets that mention another user. A simple approach would be to extract a list of all tagged accounts for each user in the training data and create an indicator for each author's "network" for modeling. A more advanced approach might collect additional data to create 1- or 2-hop networks for each user. 
 
 Other text encodings could also be considered in future development. TF-IDF might better identify words unique to each user or Word2vec could better take into account word meanings (despite their awful gendered King/Queen example...)
 
 ##### Modeling
-A 80/20 split for training and validation data was used to estimate a model on the sampled corpus of Tweets. Validation accuracy averaged around 85% across multiple samples. The confusion matrix showed that the model predicts Obama the best. Important features and misclassified tweets were also explored (lots of Kim quotes and short tweets)
+A 80/20 split for training and validation data was used to estimate a model on the sampled corpus of Tweets. Validation accuracy averaged around 85% across multiple samples. The confusion matrix showed that the model predicts Obama the best. Important features and misclassified tweets were also explored (lots of Kim quotes and short tweets).
 
-A "sureness" gif gauge was implemented in the tool using the probability estimates for each class. The guage can be customized, but currently, a high probability (>95%) in the predicted class with low probabilities (<10%) in the other classes indicates a "very sure" prediction. Predictions with probability estimates lower than 70% are displayed with a "not sure". Future development would display data and more detailed model justifications for the user to consider.  
+A "sureness" gif gauge was implemented in the tool using the probability estimates for each class. The gauge can be customized, but currently, a high probability (>95%) in the predicted class with low probabilities (<10%) in the other classes indicates a "very sure" prediction. Predictions with probability estimates lower than 70% are displayed with a "not sure". Future development would display data and more detailed model justifications for the user to consider.  
 
-The Multinomial Naive Bayes model deployed was the baseline model. Future development would look at current research in authorship attribution and test additional models. A SVM or RNN might be successful, although in general I prefer to use simpler models with intuitive features. 
+The Multinomial Naive Bayes model deployed was the baseline model. Future development would look at current research in authorship attribution and test additional models. A SVM or RNN might be successful, although in general I prefer to use simpler models with intuitive features. Given the differences in Obama's metadata, a multi-step decision-tree-ish modeling approach might also be worth testing.  
