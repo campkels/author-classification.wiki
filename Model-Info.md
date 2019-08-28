@@ -33,4 +33,9 @@ In addition, @mentions could be leveraged to use the social network of each auth
 
 Other text encodings could also be considered in future development. TF-IDF might better identify words unique to each user or Word2vec could better take into account word meanings (despite their awful gendered King/Queen example...)
 
+##### Modeling
+A 80/20 split for training and validation data was used to estimate a model on the sampled corpus of Tweets. Validation accuracy averaged around 85% across multiple samples. The confusion matrix showed that the model predicts Obama the best. Important features and misclassified tweets were also explored (lots of Kim quotes and short tweets)
 
+A "sureness" gif gauge was implemented in the tool using the probability estimates for each class. The guage can be customized, but currently, a high probability (>95%) in the predicted class with low probabilities (<10%) in the other classes indicates a "very sure" prediction. Predictions with probability estimates lower than 70% are displayed with a "not sure". Future development would display data and more detailed model justifications for the user to consider.  
+
+The Multinomial Naive Bayes model deployed was the baseline model. Future development would look at current research in authorship attribution and test additional models. A SVM or RNN might be successful, although in general I prefer to use simpler models with intuitive features. 
